@@ -1,0 +1,47 @@
+VCD info: dumpfile cpu_wave.vcd opened for output.
+============================================================
+ENCS4370 Project 2 - 32-bit RISC CPU Bonus Simulation
+Implementation: 5-stage pipeline with forwarding, stall, and kill/flush
+============================================================
+
+================ FINAL REGISTER CHECKS ================
+PASS | R0 hardwired zero                  | expected=00000000 actual=00000000
+PASS | SWAP result R1                     | expected=00000064 actual=00000064
+PASS | SWAP-use forwarding R2             | expected=00000073 actual=00000073
+PASS | ADD result R3                      | expected=0000000f actual=0000000f
+PASS | SUB/branch/forward safe R4         | expected=0000000a actual=0000000a
+PASS | AND/branch safe R5                 | expected=00000000 actual=00000000
+PASS | OR/jump safe R6                    | expected=0000000f actual=0000000f
+PASS | XOR/jump safe R7                   | expected=0000000f actual=0000000f
+PASS | NOR result R8                      | expected=fffffff0 actual=fffffff0
+PASS | ADDI shift amount R9               | expected=00000001 actual=00000001
+PASS | SLL + JR return R10                | expected=0000000b actual=0000000b
+PASS | SRL result R11                     | expected=00000005 actual=00000005
+PASS | LW-use stall result R12            | expected=0000001e actual=0000001e
+PASS | LW result R13                      | expected=0000000f actual=0000000f
+PASS | JAL link R14                       | expected=00000022 actual=00000022
+PASS | Subroutine R15                     | expected=000000de actual=000000de
+
+================ FINAL MEMORY CHECKS ===================
+PASS | SW Mem[0]                          | expected=0000000f actual=0000000f
+PASS | SWAP Mem[1]                        | expected=00000005 actual=00000005
+PASS | ANDI/ORI Mem[2]                    | expected=0003fffb actual=0003fffb
+PASS | CLR evidence Mem[3]                | expected=00000000 actual=00000000
+
+================ HAZARD UNIT CHECKS ====================
+PASS | ForwardA/ForwardB used             | count=10
+PASS | EX/MEM forwarding used             | count=6
+PASS | MEM/WB forwarding used             | count=5
+PASS | Load-use stall used                | count=2
+PASS | Kill/flush used                    | count=6
+
+================ INSTRUCTION VERIFICATION ==============
+ADD, SUB, AND, OR, XOR, NOR, SLL, SRL, CLR, JR
+ADDI, ANDI, ORI, LW, SW, SWAP, BEQ, BNE, J, JAL
+Forwarding, load-use stall, and kill/flush were also verified.
+
+Summary: PASS=25 FAIL=0
+ALL TESTS PASSED.
+
+Waveform generated: cpu_wave.vcd
+cpu_tb.v:195: $finish called at 1216000 (1ps)
